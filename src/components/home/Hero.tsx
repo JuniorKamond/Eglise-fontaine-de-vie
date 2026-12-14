@@ -120,8 +120,8 @@ export function Hero() {
             </motion.p>
             <motion.div {...fade(1.05)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Magnetic className="flex sm:inline-flex">
-                <Button href="/rencontrer-le-pasteur" icon={<ArrowRight size={18} strokeWidth={1.75} />} className="w-full sm:w-auto">
-                  Rencontrer le Pasteur
+                <Button href="/a-propos" icon={<ArrowRight size={18} strokeWidth={1.75} />} className="w-full sm:w-auto">
+                  Découvrir l'église
                 </Button>
               </Magnetic>
               {latest && (

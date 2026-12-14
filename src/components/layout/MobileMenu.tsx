@@ -4,7 +4,6 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { config, navigation } from "@/config";
-import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
 type Props = { open: boolean; onClose: () => void; isActive: (href: string) => boolean };
@@ -47,7 +46,7 @@ export function MobileMenu({ open, onClose, isActive }: Props) {
         >
           <nav aria-label="Navigation mobile" className="conteneur flex flex-1 flex-col pt-28">
             <ul className="space-y-1">
-              {[{ label: "Accueil", href: "/" }, ...navigation].map((item, i) => (
+              {[{ label: "Accueil", href: "/" }, ...navigation, { label: "Rencontrer le Pasteur", href: "/rencontrer-le-pasteur" }].map((item, i) => (
                 <motion.li
                   key={item.href}
                   initial={{ opacity: 0, y: 24 }}
@@ -76,10 +75,7 @@ export function MobileMenu({ open, onClose, isActive }: Props) {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.5 }}
             >
-              <Button href="/rencontrer-le-pasteur" onClick={onClose} className="w-full">
-                Rencontrer le Pasteur
-              </Button>
-              <dl className="grid grid-cols-2 gap-6 text-meta text-white/65">
+              <dl className="grid grid-cols-2 gap-6 border-t border-white/10 pt-6 text-meta text-white/65">
                 <div>
                   <dt className="text-white">Culte</dt>
                   <dd className="mt-1">Dimanche, {config.horaires.culte_court}</dd>

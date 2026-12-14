@@ -5,10 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { navigation } from "@/config";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/Button";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
-import { Magnetic } from "@/components/motion/Magnetic";
 
 export function Header() {
   const pathname = usePathname();
@@ -60,31 +58,22 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-3">
-            {pathname !== "/rencontrer-le-pasteur" && (
-              <Magnetic className="hidden sm:inline-flex">
-                <Button href="/rencontrer-le-pasteur" variant={solid ? "nuit" : "or"} size="md">
-                  Rencontrer le Pasteur
-                </Button>
-              </Magnetic>
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+            aria-controls="menu-mobile"
+            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+            className={cn(
+              "relative -mr-2 flex h-11 w-11 items-center justify-center rounded-full transition-colors lg:hidden",
+              solid ? "text-encre" : "text-white",
             )}
-            <button
-              type="button"
-              onClick={() => setOpen((o) => !o)}
-              aria-expanded={open}
-              aria-controls="menu-mobile"
-              aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-              className={cn(
-                "relative -mr-2 flex h-11 w-11 items-center justify-center rounded-full transition-colors lg:hidden",
-                solid ? "text-encre" : "text-white",
-              )}
-            >
-              <span className="relative block h-3 w-6">
-                <span className={cn("absolute left-0 top-0 h-px w-6 bg-current transition-transform duration-500 ease-douce", open && "translate-y-[6px] rotate-45")} />
-                <span className={cn("absolute bottom-0 left-0 h-px w-6 bg-current transition-transform duration-500 ease-douce", open ? "-translate-y-[5px] -rotate-45" : "w-4")} />
-              </span>
-            </button>
-          </div>
+          >
+            <span className="relative block h-3 w-6">
+              <span className={cn("absolute left-0 top-0 h-px w-6 bg-current transition-transform duration-500 ease-douce", open && "translate-y-[6px] rotate-45")} />
+              <span className={cn("absolute bottom-0 left-0 h-px w-6 bg-current transition-transform duration-500 ease-douce", open ? "-translate-y-[5px] -rotate-45" : "w-4")} />
+            </span>
+          </button>
         </div>
       </header>
       <MobileMenu open={open} onClose={() => setOpen(false)} isActive={isActive} />

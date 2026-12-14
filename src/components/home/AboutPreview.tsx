@@ -35,7 +35,10 @@ export function AboutPreview() {
             ))}
           </div>
           <ValuesList className="mt-10" />
-          <TextLink href="/a-propos" className="mt-10 text-encre">Notre histoire</TextLink>
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <TextLink href="/a-propos" className="text-encre">Notre histoire</TextLink>
+            <TextLink href="/rencontrer-le-pasteur" className="text-encre">Rencontrer le Pasteur</TextLink>
+          </div>
         </AnimatedSection>
       </div>
     </section>
