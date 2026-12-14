@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import aboutImage from "@/assets/about-pastor.jpg";
-import heroImage from "@/assets/hero-assembly.jpg";
+import aboutCommunity from "@/assets/about-community.jpg";
 import { config } from "@/config";
 import { PageHero } from "@/components/pages/PageHero";
 import { ValuesList } from "@/components/pages/ValuesList";
@@ -28,7 +28,7 @@ export default function AboutPage() {
   const { vision, mission } = config.eglise;
   return (
     <>
-      <PageHero title={config.eglise.accroche_apropos} image={heroImage} imageAlt="" />
+      <PageHero title={config.eglise.accroche_apropos} image={aboutCommunity} imageAlt="" />
 
       {/* Histoire */}
       <section aria-labelledby="histoire" className="bg-white py-section">
@@ -90,13 +90,15 @@ export default function AboutPage() {
         <div className="conteneur grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
           <AnimatedSection className="lg:col-span-5 lg:col-start-1">
             <h2 id="pasteur" className="text-h2 text-encre">{config.pasteur.nom}</h2>
-            <p className="mt-6 max-w-texte text-lead text-brume">
-              Notre église est dirigée par le {config.pasteur.nom}, {config.pasteur.presentation}
-            </p>
+            <div className="mt-6 space-y-4 max-w-texte text-lead text-brume">
+              {config.pasteur.description.map((texte, idx) => (
+                <p key={idx}>{texte}</p>
+              ))}
+            </div>
             <div className="mt-10 border-t border-trait pt-6">
               <h3 className="text-meta text-brume">Jours de réception</h3>
               <p className="mt-1 font-serif text-[1.3rem] text-encre">{config.horaires.reception}</p>
-              <TextLink href="/contact" className="mt-6 text-encre">Prendre rendez-vous</TextLink>
+              <TextLink href="/rencontrer-le-pasteur" className="mt-6 text-encre">Prendre rendez-vous</TextLink>
             </div>
           </AnimatedSection>
           <AnimatedSection delay={0.1} className="lg:col-span-7 lg:-mr-[max(3rem,calc((100vw-82rem)/2+3rem))]">

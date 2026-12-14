@@ -24,8 +24,8 @@ export function Header() {
 
   useEffect(() => setOpen(false), [pathname]);
 
-  // Page visite : le formulaire est sur fond blanc, le header reste opaque
-  const solid = (scrolled || pathname === "/planifier-une-visite") && !open;
+  // Page rendez-vous : le formulaire est sur fond blanc, le header reste opaque
+  const solid = (scrolled || pathname === "/rencontrer-le-pasteur") && !open;
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
   return (
@@ -40,14 +40,14 @@ export function Header() {
           <Logo tone={solid ? "sombre" : "clair"} onClick={() => setOpen(false)} />
 
           <nav aria-label="Navigation principale" className="hidden lg:block">
-            <ul className="flex items-center gap-9">
+            <ul className="flex items-center gap-6 xl:gap-9">
               {navigation.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
                     className={cn(
-                      "relative py-2 text-[0.95rem] transition-colors duration-300",
+                      "relative whitespace-nowrap py-2 text-[0.95rem] transition-colors duration-300",
                       "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-or after:transition-transform after:duration-500 after:ease-douce hover:after:scale-x-100",
                       "aria-[current=page]:after:scale-x-100",
                       solid ? "text-encre/80 hover:text-encre" : "text-white/80 hover:text-white",
@@ -61,10 +61,10 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
-            {pathname !== "/planifier-une-visite" && (
+            {pathname !== "/rencontrer-le-pasteur" && (
               <Magnetic className="hidden sm:inline-flex">
-                <Button href="/planifier-une-visite" variant={solid ? "nuit" : "or"} size="md">
-                  Planifier votre visite
+                <Button href="/rencontrer-le-pasteur" variant={solid ? "nuit" : "or"} size="md">
+                  Rencontrer le Pasteur
                 </Button>
               </Magnetic>
             )}

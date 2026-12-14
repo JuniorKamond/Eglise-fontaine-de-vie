@@ -1,11 +1,12 @@
-import { Clock, Mail, MapPin, Phone, CalendarDays } from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle, Phone, CalendarDays } from "lucide-react";
 import { config } from "@/config";
 import { mapsLink } from "@/lib/content";
 
-/** Coordonnées pratiques — liens directs (appel, email, itinéraire) */
+/** Coordonnées pratiques — liens directs (appel, WhatsApp, email, itinéraire) */
 export function ContactDetails() {
   const items = [
     { icon: Phone, label: "Téléphone", value: config.contact.telephone, href: `tel:${config.contact.telephone_lien}` },
+    { icon: MessageCircle, label: "WhatsApp", value: `Écrire au ${config.contact.telephone}`, href: config.contact.whatsapp, external: true },
     { icon: Mail, label: "Email", value: config.contact.email, href: `mailto:${config.contact.email}` },
     { icon: MapPin, label: "Adresse", value: config.contact.adresse, href: mapsLink, external: true },
     { icon: Clock, label: "Culte dominical", value: config.horaires.culte },

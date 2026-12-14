@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ShieldCheck, HeartHandshake, PhoneCall, Calendar } from "lucide-react";
 import { config } from "@/config";
 import { PageHero } from "@/components/pages/PageHero";
@@ -66,7 +67,7 @@ export default function PrayerPage() {
                     Entretien pastoral
                   </h3>
                   <p className="mt-1 text-meta text-brume">
-                    Pour un besoin d'écoute en tête-à-tête, le Pasteur reçoit chaque mardi et mercredi sur rendez-vous au {config.contact.telephone}.
+                    Pour un besoin d'écoute en tête-à-tête, le Pasteur reçoit chaque mardi et mercredi sur rendez-vous au {config.contact.telephone} ou via notre <Link href="/rencontrer-le-pasteur" className="text-encre underline underline-offset-4">formulaire de rendez-vous</Link>.
                   </p>
                 </div>
               </div>

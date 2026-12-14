@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRight, Clock, MapPin } from "lucide-react";
 import type { ChurchEvent } from "@/config";
 import { eventAction } from "@/lib/content";
@@ -50,7 +51,11 @@ export function EventCard({ event }: { event: ChurchEvent }) {
       <h3 className="mt-1 font-serif text-[1.4rem] leading-snug text-encre">{event.titre}</h3>
       <p className="mt-3 text-[0.98rem] leading-relaxed text-brume">{event.description}</p>
       <Meta event={event} className="mt-4" />
-      <a href={action.href} className="lien mt-auto self-start pt-6 text-encre">{action.label}</a>
+      {action.href.startsWith("http") ? (
+        <a href={action.href} target="_blank" rel="noopener noreferrer" className="lien mt-auto self-start pt-6 text-encre">{action.label}</a>
+      ) : (
+        <Link href={action.href} className="lien mt-auto self-start pt-6 text-encre">{action.label}</Link>
+      )}
     </article>
   );
 }

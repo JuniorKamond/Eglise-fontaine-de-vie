@@ -71,7 +71,12 @@ export const config = {
   pasteur: {
     nom: "Pasteur Évangéliste Yann Dayere",
     titre: "Pasteur Évangéliste",
-    presentation: "un homme de foi passionné par l'évangile et la nouvelle génération.",
+    presentation:
+      "un homme de Dieu animé d’une profonde passion pour Christ et d’un véritable fardeau pour le salut des âmes.",
+    description: [
+      "Notre église est dirigée par le Pasteur évangéliste YANN DAYERE, un homme de Dieu animé d’une profonde passion pour Christ et d’un véritable fardeau pour le salut des âmes.",
+      "Son message est axé autour de la sanctification, de la consécration, de l’intimité avec Christ, de l’évangélisation et du retour aux fondamentaux de la foi chrétienne. À travers son ministère, il œuvre au réveil spirituel et à l’édification de la jeunesse.",
+    ],
   },
 
   // ----------------------------------------------------------
@@ -92,7 +97,10 @@ export const config = {
     adresse_courte: "Angré les Oscars, Rue L90",
     telephone: "07 97 98 64 08",
     telephone_lien: "+2250797986408",
+    whatsapp: "https://wa.me/2250797986408",
     email: "fdv0501@gmail.com",
+    // E-mail recevant les demandes de rendez-vous avec le Pasteur (à remplacer par celui de Daisy)
+    email_rendezvous: "fdv0501@gmail.com",
     // Coordonnées reprises de l'ancienne carte du site
     gps: { lat: 5.394457, lng: -3.995896 },
   },
@@ -167,22 +175,24 @@ export const config = {
   // ----------------------------------------------------------
   evenements: [
     {
-      jour: "DIM",
-      mois: "NOVEMBRE",
-      titre: "Culte spécial Novembre Bleu",
+      jour: "31",
+      mois: "DÉCEMBRE",
+      annee: "2026",
+      titre: "Veillée de la Traversée 2026–2027",
       categorie: "Culte spécial",
       description:
-        "Un culte exceptionnel de célébration, de prière et de sensibilisation autour du mouvement Novembre Bleu.",
-      heure: "14h00 – 17h00 (Date précise communiquée très bientôt)",
+        "Une nuit de louange, de prière prophétique et d'action de grâce pour entrer ensemble dans l'année 2027 sous la direction du Saint-Esprit.",
+      heure: "À partir de 21h00",
       lieu: "Angré les Oscars, Rue L90, Abidjan",
     },
     {
-      jour: "30",
-      mois: "MAI",
-      titre: "Esprit de Prière — Acte 2",
+      jour: "2027",
+      mois: "À VENIR",
+      titre: "Programmes & Conventions 2027",
       categorie: "Honored For Christ",
-      description: "Programme annuel du Mouvement Honored For Christ.",
-      heure: "À confirmer",
+      description:
+        "Les dates de nos prochaines croisades, temps de prière et conférences pour l'année 2027 seront annoncées très prochainement.",
+      heure: "Dates communiquées prochainement",
       lieu: "Abidjan, Côte d'Ivoire",
     },
   ] as ChurchEvent[],
@@ -193,7 +203,8 @@ export const config = {
   textes: {
     predications: "Retrouvez les enseignements de l'Évangéliste Yann Dayere et laissez la Parole transformer votre vie.",
     evenements: "Restez informés des événements et rendez-vous de l'Église Fontaine de Vie et du Mouvement Honored For Christ.",
-    visite: "Remplissez ce formulaire et nous vous accueillerons chaque dimanche de 14h00 – 17h00.",
+    rendezvous:
+      "Besoin d'un entretien pastoral, d'écoute ou de prière ? Le Pasteur reçoit chaque mardi et mercredi sur rendez-vous.",
   },
 };
 

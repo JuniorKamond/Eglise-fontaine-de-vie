@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import photo from "@/assets/photo-fdv.jpg";
+import photo from "@/assets/movement-worship.jpg";
 import { config } from "@/config";
 import { events } from "@/lib/content";
 import { PageHero } from "@/components/pages/PageHero";

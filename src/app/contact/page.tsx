@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { config } from "@/config";
 import { mapsEmbed, socialLinks } from "@/lib/content";
 import { PageHero } from "@/components/pages/PageHero";
@@ -29,7 +30,7 @@ export default function ContactPage() {
               <p className="mt-2 text-meta text-brume">
                 Vous traversez une épreuve ou avez un sujet d'intercession ? Notre équipe pastorale et nos intercesseurs prient pour vous en toute discrétion.
               </p>
-              <a href="/priere" className="lien mt-4 text-encre">Déposer une demande de prière</a>
+              <Link href="/priere" className="lien mt-4 text-encre">Déposer une demande de prière</Link>
             </div>
             {socialLinks.length > 0 ? (
               <ul className="mt-8 flex gap-3">

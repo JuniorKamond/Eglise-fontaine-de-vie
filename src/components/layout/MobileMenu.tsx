@@ -76,8 +76,8 @@ export function MobileMenu({ open, onClose, isActive }: Props) {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.5 }}
             >
-              <Button href="/planifier-une-visite" onClick={onClose} className="w-full">
-                Planifier votre visite
+              <Button href="/rencontrer-le-pasteur" onClick={onClose} className="w-full">
+                Rencontrer le Pasteur
               </Button>
               <dl className="grid grid-cols-2 gap-6 text-meta text-white/65">
                 <div>

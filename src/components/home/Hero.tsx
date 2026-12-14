@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { RippleImage } from "@/components/motion/RippleImage";
 import { Magnetic } from "@/components/motion/Magnetic";
 
-const HERO_POSITION: [number, number] = [0.5, 0.3];
+const HERO_POSITION: [number, number] = [0.5, 0.35];
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -67,7 +67,7 @@ export function Hero() {
   const latest = sermons[0];
 
   return (
-    <section ref={ref} className="relative isolate flex min-h-[640px] flex-col overflow-hidden bg-nuit-profond text-white h-[100svh] lg:min-h-[720px]">
+    <section ref={ref} className="relative isolate flex min-h-[max(640px,100svh)] flex-col overflow-hidden bg-nuit-profond text-white lg:min-h-[max(720px,100svh)]">
       {/* Image : réglage initial lent, puis respiration très légère */}
       <motion.div className="absolute inset-[-3%] -z-20" style={{ y: imageY }}>
        <motion.div className="h-full w-full" style={{ x: sx, y: sy }}>
@@ -80,7 +80,7 @@ export function Hero() {
           <div className="relative h-full w-full animate-respire">
             <RippleImage
               src={heroImage}
-              alt="Assemblée de l'Église Fontaine de Vie, mains levées pendant la louange"
+              alt={`${config.pasteur.nom} prêchant devant l'assemblée de l'${config.eglise.nom}`}
               priority
               position={HERO_POSITION}
               className="object-cover"
@@ -120,8 +120,8 @@ export function Hero() {
             </motion.p>
             <motion.div {...fade(1.05)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Magnetic className="flex sm:inline-flex">
-                <Button href="/planifier-une-visite" icon={<ArrowRight size={18} strokeWidth={1.75} />} className="w-full sm:w-auto">
-                  Planifier votre visite
+                <Button href="/rencontrer-le-pasteur" icon={<ArrowRight size={18} strokeWidth={1.75} />} className="w-full sm:w-auto">
+                  Rencontrer le Pasteur
                 </Button>
               </Magnetic>
               {latest && (

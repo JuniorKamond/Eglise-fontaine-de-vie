@@ -22,7 +22,7 @@ export function Footer() {
         <nav aria-label="Pied de page" className="lg:col-span-2 lg:col-start-6">
           <h2 className="font-sans text-meta font-medium text-white">Le site</h2>
           <ul className="mt-5 space-y-3 text-[0.95rem]">
-            {[{ label: "Accueil", href: "/" }, ...navigation, { label: "Planifier votre visite", href: "/planifier-une-visite" }].map((l) => (
+            {[{ label: "Accueil", href: "/" }, ...navigation, { label: "Rencontrer le Pasteur", href: "/rencontrer-le-pasteur" }].map((l) => (
               <li key={l.href}><Link href={l.href} className="transition-colors hover:text-white">{l.label}</Link></li>
             ))}
           </ul>
@@ -45,6 +45,7 @@ export function Footer() {
           <h2 className="font-sans text-meta font-medium text-white">Contact</h2>
           <ul className="mt-5 space-y-3 text-[0.95rem]">
             <li><a href={`tel:${config.contact.telephone_lien}`} className="transition-colors hover:text-white">{config.contact.telephone}</a></li>
+            <li><a href={config.contact.whatsapp} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">WhatsApp</a></li>
             <li><a href={`mailto:${config.contact.email}`} className="break-all transition-colors hover:text-white">{config.contact.email}</a></li>
           </ul>
           {socialLinks.length > 0 ? (

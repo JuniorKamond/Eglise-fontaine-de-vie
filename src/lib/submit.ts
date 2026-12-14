@@ -1,7 +1,7 @@
 "use client";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { emailjsConfig } from "@/config";
+import { config, emailjsConfig } from "@/config";
 
 // Les bibliothèques ne sont chargées qu'au moment de l'envoi (pages plus légères)
 let client: SupabaseClient | null = null;
@@ -18,7 +18,14 @@ const sendEmail = async (params: Record<string, string>) => {
   return emailjs.send(emailjsConfig.serviceId, emailjsConfig.templateId, params, emailjsConfig.publicKey);
 };
 
-export type VisitData = { nom: string; prenom: string; email: string; telephone: string; objet: string };
+export type PastorMeetingData = {
+  nom: string;
+  prenom: string;
+  email: string;
+  telephone: string;
+  jour: "Mardi" | "Mercredi";
+  objet: string;
+};
 export type ContactData = { nom: string; email: string; objet: string; message: string };
 export type PrayerData = {
   nom?: string;
@@ -31,17 +38,29 @@ export type PrayerData = {
   anonyme?: boolean;
 };
 
-/** Planifier une visite — même fonctionnement que l'ancien formulaire /inscription */
-export async function submitVisit(data: VisitData) {
+/** Demande de rencontre avec le Pasteur (mardi ou mercredi) */
+export async function submitPastorMeeting(data: PastorMeetingData) {
   let dbSuccess = false;
   let emailSuccess = false;
   let lastError: unknown = null;
 
-  // 1. Sauvegarde en base de données Supabase
+  const objetAvecJour = data.objet
+    ? `[RDV Pasteur — ${data.jour}] ${data.objet}`
+    : `[RDV Pasteur — ${data.jour}] Entretien pastoral`;
+
+  // 1. Sauvegarde en base de données Supabase (compatible avec la table inscriptions)
   try {
     const db = await supabase();
     if (db) {
-      const { error } = await db.from("inscriptions").insert([data]);
+      const { error } = await db.from("inscriptions").insert([
+        {
+          nom: data.nom,
+          prenom: data.prenom,
+          email: data.email,
+          telephone: data.telephone,
+          objet: objetAvecJour,
+        },
+      ]);
       if (error) {
         console.warn("Supabase (inscriptions) :", error.message || error);
       } else {
@@ -49,23 +68,35 @@ export async function submitVisit(data: VisitData) {
       }
     }
   } catch (err) {
-    console.warn("Erreur Supabase visite :", err);
+    console.warn("Erreur Supabase rendez-vous :", err);
   }
 
-  // 2. Envoi de l'e-mail avec EmailJS
+  // 2. Envoi de l'e-mail avec EmailJS vers l'adresse dédiée aux rendez-vous
   try {
     await sendEmail({
-      ...data,
-      message: data.objet || "Demande de visite planifiée",
-      to_email: "fdv0501@gmail.com",
+      nom: data.nom,
+      prenom: data.prenom,
+      email: data.email,
+      telephone: data.telephone,
+      objet: objetAvecJour,
+      message: [
+        `Demande de rencontre avec le Pasteur`,
+        `Jour souhaité : ${data.jour}`,
+        `Téléphone : ${data.telephone}`,
+        `Email : ${data.email}`,
+        ``,
+        `Objet / Motif :`,
+        data.objet || "Non précisé",
+      ].join("\n"),
+      to_email: config.contact.email_rendezvous || config.contact.email,
     });
     emailSuccess = true;
   } catch (e) {
-    console.error("Erreur EmailJS visite :", e);
+    console.error("Erreur EmailJS rendez-vous :", e);
     lastError = e;
   }
 
-  // Si au moins l'un des deux a réussi, on considère la visite prise en compte
+  // Si au moins l'un des deux a réussi, on considère la demande prise en compte
   if (emailSuccess || dbSuccess) {
     return { emailSent: emailSuccess };
   }

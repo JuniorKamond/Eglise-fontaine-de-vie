@@ -13,12 +13,12 @@ export function CTASection() {
       <div className="conteneur">
         <AnimatedSection className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
-            <SplitText id="cta-titre" text="Planifier votre visite" className="font-serif text-[clamp(2.6rem,7vw,5.5rem)] leading-[0.98] tracking-[-0.02em] text-encre" />
-            <p className="mt-6 max-w-texte text-lead text-brume">{config.textes.visite}</p>
+            <SplitText id="cta-titre" text="Rencontrer le Pasteur" className="font-serif text-[clamp(2.6rem,7vw,5.5rem)] leading-[0.98] tracking-[-0.02em] text-encre" />
+            <p className="mt-6 max-w-texte text-lead text-brume">{config.textes.rendezvous}</p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Magnetic className="flex sm:inline-flex">
-                <Button href="/planifier-une-visite" variant="nuit" icon={<ArrowRight size={18} strokeWidth={1.75} />} className="w-full sm:w-auto">
-                  Planifier votre visite
+                <Button href="/rencontrer-le-pasteur" variant="nuit" icon={<ArrowRight size={18} strokeWidth={1.75} />} className="w-full sm:w-auto">
+                  Prendre rendez-vous
                 </Button>
               </Magnetic>
               <Magnetic className="flex sm:inline-flex">
@@ -44,8 +44,11 @@ export function CTASection() {
               </dd>
             </div>
             <div>
-              <dt className="text-meta text-brume">Téléphone</dt>
-              <dd className="mt-1"><a href={`tel:${config.contact.telephone_lien}`} className="text-encre hover:text-encre">{config.contact.telephone}</a></dd>
+              <dt className="text-meta text-brume">Téléphone & WhatsApp</dt>
+              <dd className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
+                <a href={`tel:${config.contact.telephone_lien}`} className="text-encre hover:text-encre">{config.contact.telephone}</a>
+                <a href={config.contact.whatsapp} target="_blank" rel="noopener noreferrer" className="lien text-meta text-encre">Écrire sur WhatsApp</a>
+              </dd>
             </div>
           </dl>
         </AnimatedSection>

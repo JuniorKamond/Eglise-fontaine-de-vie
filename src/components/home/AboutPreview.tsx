@@ -29,9 +29,11 @@ export function AboutPreview() {
 
         <AnimatedSection delay={0.1} className="lg:col-span-5 lg:pl-8">
           <SplitText id="apropos-titre" text={config.eglise.accroche_apropos} className="text-h2 text-encre" />
-          <p className="mt-6 max-w-texte text-body text-brume">
-            Notre église est dirigée par le <span className="text-encre">{config.pasteur.nom}</span>, {config.pasteur.presentation}
-          </p>
+          <div className="mt-6 space-y-4 max-w-texte text-body text-brume">
+            {config.pasteur.description.map((texte, idx) => (
+              <p key={idx}>{texte}</p>
+            ))}
+          </div>
           <ValuesList className="mt-10" />
           <TextLink href="/a-propos" className="mt-10 text-encre">Notre histoire</TextLink>
         </AnimatedSection>

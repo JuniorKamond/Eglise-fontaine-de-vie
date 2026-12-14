@@ -12,8 +12,9 @@ const nextConfig: NextConfig = {
   // Les anciennes adresses continuent de fonctionner
   async redirects() {
     return [
-      { source: "/inscription", destination: "/planifier-une-visite", permanent: true },
-      { source: "/visit-planner", destination: "/planifier-une-visite", permanent: true },
+      { source: "/inscription", destination: "/rencontrer-le-pasteur", permanent: true },
+      { source: "/visit-planner", destination: "/rencontrer-le-pasteur", permanent: true },
+      { source: "/planifier-une-visite", destination: "/rencontrer-le-pasteur", permanent: true },
     ];
   },
 };

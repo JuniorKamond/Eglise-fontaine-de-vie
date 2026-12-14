@@ -1,5 +1,5 @@
 import Image from "next/image";
-import photo from "@/assets/photo-fdv.jpg";
+import photo from "@/assets/movement-worship.jpg";
 import { config } from "@/config";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
 import { TextLink } from "@/components/ui/TextLink";
