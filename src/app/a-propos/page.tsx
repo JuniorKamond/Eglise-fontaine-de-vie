@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import Image from "next/image";
 import aboutImage from "@/assets/about-pastor.jpg";
@@ -26,9 +28,10 @@ const reperes = [
 
 export default function AboutPage() {
   const { vision, mission } = config.eglise;
+  const prayerVideo = existsSync(join(process.cwd(), "public", "videos", "priere.mp4")) ? "/videos/priere.mp4" : undefined;
   return (
     <>
-      <PageHero title={config.eglise.accroche_apropos} image={aboutCommunity} imageAlt="" />
+      <PageHero title={config.eglise.accroche_apropos} image={aboutCommunity} imageAlt="" video={prayerVideo} />
 
       {/* Histoire */}
       <section aria-labelledby="histoire" className="bg-white py-section">
